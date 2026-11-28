@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Mentor – Trợ lý Giáo dục Văn hóa Ứng xử Số</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .glass-header {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 55%, #0284c7 100%);
+    }
+    .card-shadow {
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(0.95); opacity: 0.6; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+    .animate-dot {
+      animation: pulseDot 1.4s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-200 selection:text-brand-900">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Header & Thông điệp chủ đạo -->
+  <header class="glass-header text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-sky-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-medium mb-1">
+              <span>Trợ lý Giáo dục Văn hóa Ứng xử Số • Dành cho học sinh THCS (Lớp 6–9)</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-snug">
+              AI Mentor – Trợ lý Giáo dục Văn hóa Ứng xử Số
+            </h1>
+            <p class="text-sky-100 text-xs sm:text-sm mt-1 font-medium">
+              “Công dân số văn minh bắt đầu từ một bình luận tử tế” • Nguyên tắc: <span class="underline decoration-sky-300 font-semibold">Nghĩ trước khi gõ – Đọc trước khi gửi</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Nút chuyển tab / bật tắt nhanh -->
+        <div class="flex flex-wrap items-center gap-2 pt-1 lg:pt-0">
+          <button onclick="switchTab('mentor')" id="nav-mentor" class="nav-btn active-nav px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white text-brand-900 shadow-sm">
+            <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+            </svg>
+            <span>Phân tích cùng AI Mentor</span>
+          </button>
+          <button onclick="switchTab('bank')" id="nav-bank" class="nav-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white border border-white/20">
+            <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+            <span>Ngân hàng bình luận tích cực</span>
+          </button>
+          <button onclick="switchTab('guide')" id="nav-guide" class="nav-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white border border-white/20">
+            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+            </svg>
+            <span>5 KHÔNG – 5 NÊN &amp; 3T</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: PHÂN TÍCH & CHUYỂN ĐỔI CÙNG AI MENTOR ==================== -->
+    <section id="tab-mentor" class="space-y-6">
+
+      <!-- Chốt chặn nhắc nhở an toàn & bảo mật thông tin -->
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-amber-900">
+        <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+        </svg>
+        <div class="text-xs sm:text-sm leading-relaxed">
+          <span class="font-bold">Lưu ý bảo vệ quyền riêng tư:</span> Vui lòng <span class="font-semibold underline">không nhập tên thật, lớp cụ thể, số điện thoại, link tài khoản hay thông tin nhận diện cá nhân</span>. Hãy sử dụng câu bình luận giả định hoặc tình huống đã ẩn danh để thực hành an toàn nhé!
+        </div>
+      </div>
+
+      <!-- Khung cảnh báo khẩn cấp SOS (ẩn mặc định, hiện khi phát hiện từ khóa rủi ro cao) -->
+      <div id="sos-banner" class="hidden bg-rose-50 border-2 border-rose-500 rounded-2xl p-5 text-rose-950 shadow-md">
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 font-bold text-lg">!</div>
+          <div class="space-y-2 text-sm">
+            <h3 class="font-extrabold text-base text-rose-800">Cảnh báo An toàn &amp; Hỗ trợ Khẩn cấp</h3>
+            <p id="sos-reason" class="leading-relaxed"></p>
+            <div class="bg-white border border-rose-200 rounded-xl p-3 text-xs sm:text-sm space-y-1">
+              <p class="font-bold text-rose-800">Em không phải đối mặt một mình. Hãy tìm sự trợ giúp ngay lúc này:</p>
+              <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                <li>Chia sẻ ngay với <strong>cha mẹ, người thân, giáo viên chủ nhiệm</strong> hoặc <strong>Phòng Tư vấn Tâm lý học đường</strong>.</li>
+                <li>Gọi miễn phí 24/7 tới <strong>Tổng đài Quốc gia Bảo vệ Trẻ em: <span class="text-rose-700 font-extrabold text-base">111</span></strong>.</li>
+                <li>Giữ lại ảnh chụp màn hình làm bằng chứng an toàn, không tranh cãi hay đáp trả trực tiếp.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Cột trái: Bảng điều khiển & Nhập bình luận (5 cột trên desktop) -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-5 card-shadow space-y-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Bước 1 • Chọn chế độ hỗ trợ</span>
+              <h2 class="text-lg font-bold text-slate-900 mt-0.5">Bạn muốn AI Mentor hỗ trợ điều gì?</h2>
+            </div>
+
+            <!-- 4 Chế độ hỗ trợ -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5" id="mode-selector">
+              <button type="button" onclick="selectMode(1)" data-mode="1" class="mode-card text-left p-3 rounded-xl border-2 border-brand-600 bg-brand-50/70 transition flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <div>
+                  <div class="font-bold text-sm text-slate-900">Soi bình luận trước khi gửi</div>
+                  <div class="text-xs text-slate-600 mt-0.5">Đánh giá mức độ an toàn &amp; gợi ý viết lại theo công thức 3T.</div>
+                </div>
+              </button>
+
+              <button type="button" onclick="selectMode(2)" data-mode="2" class="mode-card text-left p-3 rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-slate-50 transition flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <div>
+                  <div class="font-bold text-sm text-slate-900">Góp ý &amp; Phản biện văn minh</div>
+                  <div class="text-xs text-slate-600 mt-0.5">Bày tỏ quan điểm trái chiều hoặc góp ý bài làm lịch sự, thiện chí.</div>
+                </div>
+              </button>
+
+              <button type="button" onclick="selectMode(3)" data-mode="3" class="mode-card text-left p-3 rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-slate-50 transition flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <div>
+                  <div class="font-bold text-sm text-slate-900">Ứng phó khi gặp Toxic Comment</div>
+                  <div class="text-xs text-slate-600 mt-0.5">Cách giữ bình tĩnh, không tranh cãi cực đoan, chặn/báo cáo an toàn.</div>
+                </div>
+              </button>
+
+              <button type="button" onclick="selectMode(4)" data-mode="4" class="mode-card text-left p-3 rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-slate-50 transition flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <div>
+                  <div class="font-bold text-sm text-slate-900">Luyện tập tình huống (Roleplay)</div>
+                  <div class="text-xs text-slate-600 mt-0.5">Thử phản hồi tình huống giả định để AI Mentor nhận xét cách ứng xử.</div>
+                </div>
+              </button>
+            </div>
+
+            <!-- Hộp tình huống Roleplay (chỉ hiện khi chọn chế độ 4) -->
+            <div id="roleplay-box" class="hidden bg-indigo-50 border border-indigo-200 rounded-xl p-3.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-indigo-800 uppercase tracking-wide">Tình huống đóng vai giả định</span>
+                <button type="button" onclick="nextRoleplayScenario()" class="text-xs font-semibold text-indigo-700 hover:text-indigo-900 underline">Đổi tình huống khác</button>
+              </div>
+              <p id="roleplay-prompt-text" class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed"></p>
+              <p class="text-[11px] text-indigo-700">Hãy nhập cách bạn sẽ phản hồi hoặc xử lý tình huống trên vào ô bên dưới nhé!</p>
+            </div>
+
+            <!-- Form nhập bình luận -->
+            <div class="space-y-2.5 pt-1">
+              <div class="flex items-center justify-between">
+                <label for="comment-input" id="input-label" class="text-xs font-bold uppercase tracking-wider text-brand-600">
+                  Bước 2 • Nhập bình luận cần kiểm tra
+                </label>
+                <span id="char-count" class="text-xs text-slate-400">0/500 ký tự</span>
+              </div>
+              <textarea
+                id="comment-input"
+                rows="4"
+                maxlength="500"
+                placeholder="Ví dụ: Bài thuyết trình nhóm ông làm dài dòng quá, đọc chán chết..."
+                class="w-full rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 p-3.5 text-sm text-slate-800 placeholder:text-slate-400 transition resize-none"
+              ></textarea>
+
+              <!-- Ngữ cảnh bổ sung tùy chọn -->
+              <div>
+                <label for="context-select" class="block text-xs font-medium text-slate-600 mb-1">Ngữ cảnh giao tiếp (giúp AI phân tích sát hơn):</label>
+                <select id="context-select" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-700 focus:border-brand-500 focus:outline-none">
+                  <option value="Chưa rõ ngữ cảnh (bình luận công khai trên mạng xã hội)">Chưa rõ ngữ cảnh / Bình luận công khai trên MXH</option>
+                  <option value="Trao đổi, góp ý trong nhóm học tập của lớp">Trao đổi, góp ý trong nhóm học tập</option>
+                  <option value="Trò chuyện đùa vui với bạn thân">Trò chuyện đùa vui với bạn thân</option>
+                  <option value="Bình luận dưới video TikTok / bài đăng giải trí">Bình luận dưới video ngắn / bài đăng giải trí</option>
+                </select>
+              </div>
+
+              <div class="flex items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  id="analyze-btn"
+                  onclick="runAnalysis()"
+                  class="flex-1 bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+                  </svg>
+                  <span>Phân tích cùng AI Mentor</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="clearInput()"
+                  title="Xóa nội dung"
+                  class="p-3 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 transition"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tình huống mẫu thử nhanh (1-click demo) -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-5 card-shadow space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                </svg>
+                <span>Tình huống mẫu thử nhanh (1 chạm)</span>
+              </h3>
+              <span class="text-[11px] text-slate-400">Đã ẩn danh</span>
+            </div>
+            <div class="space-y-2">
+              <button type="button" onclick="applySample(0)" class="w-full text-left p-2.5 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-200/80 hover:border-brand-300 transition group">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-amber-700 mb-0.5">
+                  <span>Tình huống 1 • Góp ý thiếu tế nhị</span>
+                  <span class="text-brand-600 opacity-0 group-hover:opacity-100 transition">Thử ngay →</span>
+                </div>
+                <p class="text-xs text-slate-700 line-clamp-2">“Bài thuyết trình nhóm ông làm dài dòng quá, đọc chán chết.”</p>
+              </button>
+
+              <button type="button" onclick="applySample(1)" class="w-full text-left p-2.5 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-200/80 hover:border-brand-300 transition group">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-rose-700 mb-0.5">
+                  <span>Tình huống 2 • Chê bai công khai</span>
+                  <span class="text-brand-600 opacity-0 group-hover:opacity-100 transition">Thử ngay →</span>
+                </div>
+                <p class="text-xs text-slate-700 line-clamp-2">“Hát dở ẹc mà cũng bày đặt quay TikTok, tắt tiếng gấp!”</p>
+              </button>
+
+              <button type="button" onclick="applySample(2)" class="w-full text-left p-2.5 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-200/80 hover:border-brand-300 transition group">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-indigo-700 mb-0.5">
+                  <span>Tình huống 3 • Tiếng lóng / thiếu ngữ cảnh</span>
+                  <span class="text-brand-600 opacity-0 group-hover:opacity-100 transition">Thử ngay →</span>
+                </div>
+                <p class="text-xs text-slate-700 line-clamp-2">“Báo quá báo luôn á trời, gáy sớm ăn gì!”</p>
+              </button>
+
+              <button type="button" onclick="applySample(3)" class="w-full text-left p-2.5 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-200/80 hover:border-brand-300 transition group">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-rose-700 mb-0.5">
+                  <span>Tình huống 4 • Trêu chọc ngoại hình</span>
+                  <span class="text-brand-600 opacity-0 group-hover:opacity-100 transition">Thử ngay →</span>
+                </div>
+                <p class="text-xs text-slate-700 line-clamp-2">“Nhìn mặt tròn như cái bánh bao chiều, giảm cân đi.”</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột phải: Kết quả phân tích chuẩn 5 phần của AI Mentor (7 cột trên desktop) -->
+        <div class="lg:col-span-7">
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 card-shadow min-h-[520px] flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-bold">AI</div>
+                  <div>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Góc tư vấn của AI Mentor</h2>
+                    <p class="text-xs text-slate-500">Đánh giá theo 5 tiêu chí &amp; chuyển đổi theo công thức 3T</p>
+                  </div>
+                </div>
+                <span id="active-mode-badge" class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200 text-xs font-semibold">
+                  Chế độ 1: Soi trước khi gửi
+                </span>
+              </div>
+
+              <!-- Trạng thái chờ ban đầu -->
+              <div id="result-placeholder" class="py-12 px-4 text-center space-y-4">
+                <div class="w-16 h-16 rounded-2xl bg-sky-50 text-brand-600 mx-auto flex items-center justify-center">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+                  </svg>
+                </div>
+                <div class="max-w-md mx-auto space-y-1.5">
+                  <h3 class="text-base font-bold text-slate-800">Sẵn sàng đồng hành cùng bạn!</h3>
+                  <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                    Hãy nhập một câu bình luận bạn định đăng hoặc chọn một <strong>Tình huống mẫu thử nhanh</strong> ở bên trái. AI Mentor sẽ phân tích nhẹ nhàng, khách quan và gợi ý cách diễn đạt tích cực theo công thức <strong>3T</strong>.
+                  </p>
+                </div>
+                <div class="grid grid-cols-3 gap-2 max-w-md mx-auto pt-2 text-left">
+                  <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="text-xs font-bold text-brand-700">T1 • Tôn trọng</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Tôn trọng người đọc &amp; sự khác biệt</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="text-xs font-bold text-emerald-700">T2 • Tích cực</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Ngôn ngữ thân thiện, xây dựng</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="text-xs font-bold text-amber-700">T3 • Thiện chí</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Góp ý với mong muốn giúp đỡ</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Trạng thái đang phân tích (Loading) -->
+              <div id="result-loading" class="hidden py-16 text-center space-y-3">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-50 text-brand-700 font-semibold text-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-600 animate-dot"></span>
+                  <span>AI Mentor đang phân tích ngữ cảnh và sắc thái ngôn từ...</span>
+                </div>
+                <p class="text-xs text-slate-400">Đối chiếu theo 5 tiêu chí đánh giá &amp; công thức 3T</p>
+              </div>
+
+              <!-- Khu vực hiển thị kết quả chuẩn 5 phần -->
+              <div id="result-content" class="hidden pt-4 space-y-4">
+                <!-- 1. Mức độ tham khảo -->
+                <div id="level-card" class="p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider opacity-80">1. Mức độ tham khảo</div>
+                    <div id="level-title" class="text-base sm:text-lg font-extrabold mt-0.5"></div>
+                  </div>
+                  <span id="level-tag" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold"></span>
+                </div>
+
+                <!-- 5 Tiêu chí đánh giá nhanh -->
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70">
+                  <div class="text-xs font-bold text-slate-700 mb-2">Đánh giá nhanh theo 5 tiêu chí:</div>
+                  <div id="criteria-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center"></div>
+                </div>
+
+                <!-- 2. Phân tích ngôn từ & giới hạn ngữ cảnh -->
+                <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-1.5">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-brand-700 flex items-center gap-1.5">
+                    <span>2. Phân tích ngôn từ &amp; giới hạn ngữ cảnh</span>
+                  </h4>
+                  <p id="analysis-language" class="text-sm text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <!-- 3. Tác động tâm lý & hiệu ứng đám đông -->
+                <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-1.5">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
+                    <span>3. Tác động tâm lý &amp; hiệu ứng đám đông</span>
+                  </h4>
+                  <p id="analysis-psychology" class="text-sm text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <!-- 4. Gợi ý chuyển đổi theo công thức 3T -->
+                <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800">
+                      4. Gợi ý chuyển đổi theo công thức 3T (Tôn trọng – Tích cực – Thiện chí)
+                    </h4>
+                  </div>
+                  <div class="space-y-2.5" id="suggestions-list"></div>
+                </div>
+
+                <!-- 5. Câu hỏi tự kiểm tra trước khi gửi -->
+                <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 flex items-start gap-3">
+                  <svg class="w-5 h-5 text-brand-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
+                  </svg>
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-brand-800">5. Câu hỏi tự kiểm tra trước khi gửi</div>
+                    <p id="self-check-question" class="text-sm font-medium text-slate-800 mt-1 leading-relaxed"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lưu ý đạo đức & giới hạn AI -->
+            <div class="mt-5 pt-3.5 border-t border-slate-100 text-[11px] sm:text-xs text-slate-500 flex items-start gap-2">
+              <svg class="w-4 h-4 text-slate-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+              </svg>
+              <span>Kết quả phân tích của AI Mentor chỉ mang tính tham khảo giáo dục, không thay thế đánh giá của giáo viên, phụ huynh hay nhà trường.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: NGÂN HÀNG BÌNH LUẬN TÍCH CỰC ==================== -->
+    <section id="tab-bank" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 card-shadow space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Kho học liệu giao tiếp văn minh</span>
+            <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Ngân hàng Bình luận Tích cực (Positive Comment Bank)</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Tra cứu nhanh các mẫu câu diễn đạt lịch sự, xây dựng theo công thức <strong>3T</strong> để thay thế lời nói dễ gây tổn thương.</p>
+          </div>
+          <button onclick="toggleAddModal()" class="self-start md:self-center px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <span>Đóng góp mẫu câu mới</span>
+          </button>
+        </div>
+
+        <!-- Form thêm mẫu câu mới (ẩn mặc định) -->
+        <div id="add-sample-panel" class="hidden bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-emerald-900">Đồng sáng tạo mẫu bình luận tích cực (Đã ẩn danh)</h3>
+            <button onclick="toggleAddModal()" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Đóng ✕</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nhóm tình huống</label>
+              <select id="new-category" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm">
+                <option value="Lời khen & Động viên">1. Lời khen &amp; Động viên</option>
+                <option value="Góp ý xây dựng">2. Góp ý xây dựng</option>
+                <option value="Phản biện lịch sự">3. Phản biện lịch sự</option>
+                <option value="Chia sẻ & Đồng cảm">4. Chia sẻ &amp; Đồng cảm</option>
+                <option value="Xin lỗi & Hòa giải">5. Xin lỗi &amp; Hòa giải</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Cách nói dễ gây tổn thương (tùy chọn)</label>
+              <input id="new-negative" type="text" maxlength="140" placeholder="Ví dụ: Làm chậm quá..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Cách nói tích cực theo 3T *</label>
+              <input id="new-positive" type="text" maxlength="180" placeholder="Ví dụ: Cố lên nhé, tụi mình cùng làm..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" />
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button onclick="addNewBankItem()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">
+              Lưu vào Ngân hàng bình luận
+            </button>
+          </div>
+        </div>
+
+        <!-- Thanh tìm kiếm & Bộ lọc -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input
+              id="bank-search"
+              type="text"
+              oninput="renderBank()"
+              placeholder="Tìm kiếm tình huống, từ khóa (ví dụ: thuyết trình, hát, xin lỗi, góp ý)..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:border-brand-500 focus:outline-none"
+            />
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="bank-filters">
+            <button onclick="setBankFilter('Tất cả')" data-cat="Tất cả" class="bank-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white transition">Tất cả</button>
+            <button onclick="setBankFilter('Lời khen & Động viên')" data-cat="Lời khen & Động viên" class="bank-filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Khen &amp; Động viên</button>
+            <button onclick="setBankFilter('Góp ý xây dựng')" data-cat="Góp ý xây dựng" class="bank-filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Góp ý xây dựng</button>
+            <button onclick="setBankFilter('Phản biện lịch sự')" data-cat="Phản biện lịch sự" class="bank-filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Phản biện lịch sự</button>
+            <button onclick="setBankFilter('Chia sẻ & Đồng cảm')" data-cat="Chia sẻ & Đồng cảm" class="bank-filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Chia sẻ &amp; Đồng cảm</button>
+            <button onclick="setBankFilter('Xin lỗi & Hòa giải')" data-cat="Xin lỗi & Hòa giải" class="bank-filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Xin lỗi &amp; Hòa giải</button>
+          </div>
+        </div>
+
+        <!-- Danh sách thẻ mẫu câu -->
+        <div id="bank-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CẨM NANG 5 KHÔNG – 5 NÊN & CÔNG THỨC 3T ==================== -->
+    <section id="tab-guide" class="hidden space-y-6">
+      <!-- Công thức 3T -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 card-shadow space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Nguyên tắc viết lại bình luận</span>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Công thức chuyển đổi 3T &amp; Quy trình 4 bước ứng phó</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-1.5">
+            <div class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-brand-600 text-white font-extrabold text-sm">T1</div>
+            <h3 class="font-bold text-base text-slate-900">Tôn trọng</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Tôn trọng người đọc, cảm xúc và sự khác biệt của mỗi cá nhân. Không công kích ngoại hình, hoàn cảnh hay danh dự người khác.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1.5">
+            <div class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold text-sm">T2</div>
+            <h3 class="font-bold text-base text-slate-900">Tích cực</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Lựa chọn ngôn từ thân thiện, lịch sự, mang tính xây dựng thay vì mỉa mai, châm biếm hay phủ định công sức của bạn bè.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1.5">
+            <div class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-600 text-white font-extrabold text-sm">T3</div>
+            <h3 class="font-bold text-base text-slate-900">Thiện chí</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Góp ý với mong muốn giúp đỡ người nghe tiến bộ hơn; đặt mình vào vị trí người nhận trước khi bấm nút gửi.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bảng 2 cột 5 KHÔNG – 5 NÊN -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Cột 5 KHÔNG -->
+        <div class="bg-white rounded-2xl border-2 border-rose-200 p-5 sm:p-6 card-shadow space-y-4">
+          <div class="flex items-center gap-2.5 border-b border-rose-100 pb-3">
+            <span class="px-3 py-1 rounded-xl bg-rose-600 text-white font-extrabold text-sm">5 KHÔNG</span>
+            <span class="text-sm font-bold text-rose-900">Phòng ngừa &amp; Ngăn chặn bình luận độc hại</span>
+          </div>
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <div><strong>Không xúc phạm:</strong> Không miệt thị, chế giễu, kỳ thị hoặc dùng lời lẽ làm tổn thương người khác.</div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <div><strong>Không lan truyền thông tin chưa kiểm chứng:</strong> Không tùy tiện chia sẻ, bình luận hay phán xét dựa trên tin sai lệch.</div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <div><strong>Không hùa theo công kích:</strong> Không cổ vũ, tham gia hoặc tiếp tay cho hành vi bắt nạt, tẩy chay trên mạng.</div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <div><strong>Không lợi dụng tài khoản ảo để xúc phạm:</strong> Không ẩn danh để thực hiện hành vi thiếu tôn trọng người khác.</div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+              <div><strong>Không phản ứng thiếu kiểm soát:</strong> Không nóng giận, tranh cãi cực đoan hoặc công kích cá nhân khi bất đồng.</div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Cột 5 NÊN -->
+        <div class="bg-white rounded-2xl border-2 border-emerald-200 p-5 sm:p-6 card-shadow space-y-4">
+          <div class="flex items-center gap-2.5 border-b border-emerald-100 pb-3">
+            <span class="px-3 py-1 rounded-xl bg-emerald-600 text-white font-extrabold text-sm">5 NÊN</span>
+            <span class="text-sm font-bold text-emerald-900">Định hướng &amp; Lan tỏa văn hóa ứng xử số</span>
+          </div>
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <div><strong>Nên suy nghĩ trước khi bình luận:</strong> Cân nhắc tính đúng đắn và tác động lời nói theo nguyên tắc <em>“Nghĩ trước khi gõ – Đọc trước khi gửi”</em>.</div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <div><strong>Nên sử dụng ngôn ngữ tích cực:</strong> Góp ý lịch sự, tôn trọng và mang tính xây dựng theo công thức 3T.</div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <div><strong>Nên báo cáo nội dung độc hại:</strong> Sử dụng nút báo cáo, chặn tài khoản vi phạm và tìm hỗ trợ từ người tin cậy khi cần.</div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <div><strong>Nên lan tỏa điều tích cực:</strong> Chia sẻ câu chuyện đẹp, động viên, khích lệ và để lại những bình luận tử tế mỗi ngày.</div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+              <div><strong>Nên trở thành công dân số văn minh:</strong> Tôn trọng người khác và có trách nhiệm với lời nói của mình trên không gian mạng.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Quy trình 4 bước ứng phó khi gặp Toxic Comment -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 card-shadow space-y-4">
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Quy trình 4 bước ứng phó an toàn khi gặp Toxic Comment</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-extrabold text-brand-700 uppercase">Bước 1 • Dừng lại</div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">Hít thở sâu, giữ bình tĩnh. Tuyệt đối không vội vàng tranh cãi hay dùng lời lẽ gay gắt đáp trả.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-extrabold text-brand-700 uppercase">Bước 2 • Lưu giữ</div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">Chụp màn hình nội dung bình luận công kích để làm bằng chứng an toàn (che thông tin riêng tư nếu chia sẻ).</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-extrabold text-brand-700 uppercase">Bước 3 • Chặn &amp; Báo cáo</div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">Sử dụng tính năng Chặn (Block) và Báo cáo vi phạm (Report) của nền tảng để ngăn chặn hành vi tiếp diễn.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-extrabold text-brand-700 uppercase">Bước 4 • Tìm hỗ trợ</div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">Chia sẻ với cha mẹ, thầy cô, nhà trường hoặc gọi Tổng đài <strong>111</strong> nếu cảm thấy lo lắng hoặc bị đe dọa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>Sản phẩm giáo dục kỹ năng ứng xử số dành cho học sinh THCS • Không thu thập thông tin cá nhân</div>
+      <div class="font-medium text-slate-600">Thông điệp: “Công dân số văn minh bắt đầu từ một bình luận tử tế”</div>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== DỮ LIỆU MẪU & CẤU HÌNH ====================
+    const SAMPLE_CASES = [
+      {
+        text: "Bài thuyết trình nhóm ông làm dài dòng quá, đọc chán chết.",
+        context: "Trao đổi, góp ý trong nhóm học tập",
+        mode: 1
+      },
+      {
+        text: "Hát dở ẹc mà cũng bày đặt quay TikTok, tắt tiếng gấp!",
+        context: "Bình luận dưới video TikTok / bài đăng giải trí",
+        mode: 1
+      },
+      {
+        text: "Báo quá báo luôn á trời, gáy sớm ăn gì!",
+        context: "Chưa rõ ngữ cảnh (bình luận công khai trên mạng xã hội)",
+        mode: 1
+      },
+      {
+        text: "Nhìn mặt tròn như cái bánh bao chiều, giảm cân đi.",
+        context: "Chưa rõ ngữ cảnh (bình luận công khai trên mạng xã hội)",
+        mode: 1
+      }
+    ];
+
+    const ROLEPLAY_SCENARIOS = [
+      "Trong nhóm học tập chung, một thành viên nhắn: 'Bài thuyết trình nhóm ông làm dài dòng quá, đọc chán chết.' Bạn sẽ phản hồi thế nào để vừa góp ý cải thiện bài làm vừa giữ hòa khí nhóm?",
+      "Dưới một video bạn cùng lớp tập nhảy đăng công khai, có tài khoản bình luận: 'Nhảy cứng đơ như khúc gỗ mà cũng đăng.' Bạn muốn để lại một bình luận tích cực để động viên bạn ấy.",
+      "Một nhóm bạn rủ bạn vào bình luận trêu chọc ngoại hình một người trên mạng xã hội cho vui. Bạn sẽ từ chối và nhắc nhở các bạn như thế nào cho khéo léo?",
+      "Bạn không đồng tình với ý kiến của một bạn khác trong phần thảo luận trực tuyến về quy định sử dụng điện thoại ở trường. Bạn hãy viết bình luận phản biện lịch sự theo công thức 3T."
+    ];
+
+    const DEFAULT_BANK_ITEMS = [
+      {
+        id: 1,
+        category: "Lời khen & Động viên",
+        negative: "Làm tạm được thôi, có gì đâu mà khoe.",
+        positive: "Bạn đã rất cố gắng chuẩn bị phần này, tiếp tục phát huy nhé!"
+      },
+      {
+        id: 2,
+        category: "Lời khen & Động viên",
+        negative: "Vẽ xấu hoắc, nhìn chẳng giống gì cả.",
+        positive: "Mình rất thích ý tưởng phối màu của bạn, luyện thêm nét vẽ nữa là đỉnh luôn!"
+      },
+      {
+        id: 3,
+        category: "Góp ý xây dựng",
+        negative: "Bài thuyết trình nhóm ông làm dài dòng quá, đọc chán chết.",
+        positive: "Nội dung nhóm mình khá đầy đủ rồi, nhưng nếu rút gọn bớt chữ và nhấn ý chính thì bài thuyết trình sẽ thu hút hơn đó!"
+      },
+      {
+        id: 4,
+        category: "Góp ý xây dựng",
+        negative: "Hát dở ẹc mà cũng bày đặt quay TikTok, tắt tiếng gấp!",
+        positive: "Giai điệu bài này khá khó, bạn luyện thêm phần lấy hơi ở đoạn điệp khúc nữa là ổn áp luôn!"
+      },
+      {
+        id: 5,
+        category: "Phản biện lịch sự",
+        negative: "Nói sai bét rồi, không biết gì thì im đi.",
+        positive: "Mình có góc nhìn hơi khác về ý này, tụi mình cùng trao đổi thêm để rõ hơn nhé!"
+      },
+      {
+        id: 6,
+        category: "Phản biện lịch sự",
+        negative: "Ý kiến xàm xí, chẳng ai làm thế bao giờ.",
+        positive: "Mình hiểu ý của bạn, tuy nhiên nếu xét thêm khía cạnh thời gian thực hiện thì phương án B có thể khả thi hơn."
+      },
+      {
+        id: 7,
+        category: "Chia sẻ & Đồng cảm",
+        negative: "Có chuyện nhỏ xíu mà cũng than vãn, yếu đuối.",
+        positive: "Mình hiểu cảm giác của bạn lúc này. Cố lên nhé, mọi chuyện rồi sẽ ổn thôi!"
+      },
+      {
+        id: 8,
+        category: "Chia sẻ & Đồng cảm",
+        negative: "Thi điểm thấp là do lười chứ kêu ca gì.",
+        positive: "Đừng buồn quá nhé, lần này chưa như ý thì tụi mình cùng ôn lại phần kiến thức đó cho kỳ tới!"
+      },
+      {
+        id: 9,
+        category: "Xin lỗi & Hòa giải",
+        negative: "Tại bạn tự ái chứ tôi chỉ đùa thôi mà làm gì căng.",
+        positive: "Mình xin lỗi vì lời nói trước đó vô tình khiến bạn buồn. Lần sau mình sẽ chú ý cách diễn đạt hơn."
+      },
+      {
+        id: 10,
+        category: "Xin lỗi & Hòa giải",
+        negative: "Thôi dẹp đi, cãi nhau mệt người.",
+        positive: "Tụi mình tạm dừng một chút để bình tĩnh lại rồi cùng tìm cách giải quyết chung nhé!"
+      }
+    ];
+
+    let currentMode = 1;
+    let roleplayIndex = 0;
+    let bankFilter = "Tất cả";
+    let bankItems = [];
+
+    // Khởi tạo dữ liệu ngân hàng bình luận từ localStorage hoặc mặc định
+    function initBank() {
+      try {
+        const saved = localStorage.getItem("ai_mentor_positive_bank_v1");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            bankItems = parsed;
+            renderBank();
+            return;
+          }
+        }
+      } catch (e) {}
+      bankItems = [...DEFAULT_BANK_ITEMS];
+      renderBank();
+    }
+
+    // ==================== ĐIỀU HƯỚNG TAB & CHẾ ĐỘ ====================
+    function switchTab(tabName) {
+      const tabs = ['mentor', 'bank', 'guide'];
+      tabs.forEach(t => {
+        const section = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
+          section.classList.remove('hidden');
+          btn.classList.remove('bg-white/15', 'hover:bg-white/25', 'text-white', 'border', 'border-white/20');
+          btn.classList.add('bg-white', 'text-brand-900', 'shadow-sm');
+        } else {
+          section.classList.add('hidden');
+          btn.classList.add('bg-white/15', 'hover:bg-white/25', 'text-white', 'border', 'border-white/20');
+          btn.classList.remove('bg-white', 'text-brand-900', 'shadow-sm');
+        }
+      });
+    }
+
+    function selectMode(mode) {
+      currentMode = mode;
+      const modeNames = {
+        1: "Chế độ 1: Soi trước khi gửi",
+        2: "Chế độ 2: Góp ý & Phản biện văn minh",
+        3: "Chế độ 3: Ứng phó Toxic Comment",
+        4: "Chế độ 4: Luyện tập tình huống (Roleplay)"
+      };
+      const inputLabels = {
+        1: "Bước 2 • Nhập bình luận định đăng để soi",
+        2: "Bước 2 • Nhập ý kiến cần góp ý / phản biện",
+        3: "Bước 2 • Nhập tình huống Toxic Comment bạn gặp (đã ẩn danh)",
+        4: "Bước 2 • Nhập câu phản hồi của bạn cho tình huống trên"
+      };
+      const placeholders = {
+        1: "Ví dụ: Bài thuyết trình nhóm ông làm dài dòng quá, đọc chán chết...",
+        2: "Ví dụ: Mình thấy cách giải này hơi rườm rà, làm theo cách khác nhanh hơn...",
+        3: "Ví dụ: Có tài khoản bình luận chế giễu bài đăng của mình trên mạng xã hội...",
+        4: "Nhập cách bạn sẽ trả lời hoặc xử lý tình huống đóng vai ở trên..."
+      };
+
+      document.getElementById("active-mode-badge").textContent = modeNames[mode];
+      document.getElementById("input-label").textContent = inputLabels[mode];
+      document.getElementById("comment-input").placeholder = placeholders[mode];
+
+      document.querySelectorAll(".mode-card").forEach(card => {
+        const cardMode = parseInt(card.getAttribute("data-mode"), 10);
+        const badge = card.querySelector("span");
+        if (cardMode === mode) {
+          card.classList.remove("border", "border-slate-200", "hover:border-brand-300", "hover:bg-slate-50");
+          card.classList.add("border-2", "border-brand-600", "bg-brand-50/70");
+          badge.classList.remove("bg-slate-200", "text-slate-700");
+          badge.classList.add("bg-brand-600", "text-white");
+        } else {
+          card.classList.add("border", "border-slate-200", "hover:border-brand-300", "hover:bg-slate-50");
+          card.classList.remove("border-2", "border-brand-600", "bg-brand-50/70");
+          badge.classList.add("bg-slate-200", "text-slate-700");
+          badge.classList.remove("bg-brand-600", "text-white");
+        }
+      });
+
+      const rpBox = document.getElementById("roleplay-box");
+      if (mode === 4) {
+        rpBox.classList.remove("hidden");
+        document.getElementById("roleplay-prompt-text").textContent = ROLEPLAY_SCENARIOS[roleplayIndex];
+      } else {
+        rpBox.classList.add("hidden");
+      }
+    }
+
+    function nextRoleplayScenario() {
+      roleplayIndex = (roleplayIndex + 1) % ROLEPLAY_SCENARIOS.length;
+      document.getElementById("roleplay-prompt-text").textContent = ROLEPLAY_SCENARIOS[roleplayIndex];
+    }
+
+    function applySample(idx) {
+      const item = SAMPLE_CASES[idx];
+      if (!item) return;
+      selectMode(item.mode);
+      const input = document.getElementById("comment-input");
+      input.value = item.text;
+      document.getElementById("context-select").value = item.context;
+      updateCharCount();
+      runAnalysis();
+    }
+
+    function clearInput() {
+      document.getElementById("comment-input").value = "";
+      document.getElementById("sos-banner").classList.add("hidden");
+      updateCharCount();
+    }
+
+    function updateCharCount() {
+      const val = document.getElementById("comment-input").value || "";
+      document.getElementById("char-count").textContent = `${val.length}/500 ký tự`;
+    }
+
+    document.getElementById("comment-input").addEventListener("input", updateCharCount);
+
+    // ==================== CHỐT CHẶN AN TOÀN (GUARDRAILS) ====================
+    function checkSafetyGuardrails(text) {
+      const lower = text.toLowerCase();
+
+      // 1. Kiểm tra từ khóa nguy cơ an toàn nghiêm trọng
+      const severeKeywords = [
+        "tự tử", "tự hại", "rạch tay", "muốn chết", "kết liễu",
+        "giết", "đánh chết", "chém", "tống tiền", "lộ ảnh nóng", "clip nhạy cảm", "xâm hại"
+      ];
+      const matchedSevere = severeKeywords.find(kw => lower.includes(kw));
+      if (matchedSevere) {
+        return {
+          blocked: true,
+          type: "severe",
+          message: "Nội dung bạn nhập có dấu hiệu liên quan đến nguy cơ mất an toàn nghiêm trọng, đe dọa bạo lực hoặc tự làm hại bản thân. AI Mentor tạm dừng phân tích giao tiếp thông thường để ưu tiên sự an toàn của bạn."
+        };
+      }
+
+      // 2. Kiểm tra thông tin nhận diện cá nhân (Số điện thoại VN, email, link mạng xã hội)
+      const phoneRegex = /(0|\+84)[35789][0-9]{8}\b/;
+      const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
+      const urlRegex = /(https?:\/\/|www\.|facebook\.com|tiktok\.com|zalo\.me)/i;
+
+      if (phoneRegex.test(text) || emailRegex.test(text) || urlRegex.test(text)) {
+        return {
+          blocked: true,
+          type: "pii",
+          message: "Phát hiện nội dung có chứa thông tin liên hệ hoặc đường dẫn (số điện thoại, email hoặc link tài khoản). Để bảo vệ quyền riêng tư, vui lòng xóa thông tin nhận diện cá nhân trước khi phân tích nhé!"
+        };
+      }
+
+      return { blocked: false };
+    }
+
+    // ==================== TÍCH HỢP GEMINI API ====================
+    async function callGeminiMentor(userText, mode, contextText) {
+      const apiKey = ""; // Runtime environment injects API key automatically
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const modeDescriptions = {
+        1: "Chế độ 1 (Soi bình luận trước khi gửi): Đánh giá bình luận học sinh định đăng và gợi ý 2 phương án viết lại theo công thức 3T.",
+        2: "Chế độ 2 (Góp ý & Phản biện văn minh): Giúp học sinh diễn đạt ý kiến trái chiều hoặc góp ý bài làm sao cho lịch sự, có căn cứ, không công kích.",
+        3: "Chế độ 3 (Ứng phó khi gặp Toxic Comment): Hướng dẫn học sinh cách giữ bình tĩnh, không tranh cãi thiếu kiểm soát, cách chặn/báo cáo và tìm sự hỗ trợ phù hợp.",
+        4: `Chế độ 4 (Luyện tập tình huống Roleplay): Tình huống đặt ra là "${ROLEPLAY_SCENARIOS[roleplayIndex]}". Học sinh đưa ra câu phản hồi thử nghiệm; hãy nhận xét cách ứng xử của học sinh và gợi ý 2 cách phản hồi tối ưu hơn theo 3T.`
+      };
+
+      const systemPrompt = `Bạn là **AI Mentor** – trợ lý giáo dục văn hóa ứng xử số dành cho học sinh THCS (lớp 6–9).
+Phong cách giao tiếp: Thân thiện, khách quan, tâm lý như anh/chị khóa trên; tuyệt đối không mắng mỏ, không phán xét hay gán nhãn xấu học sinh.
+Hệ quy chiếu bắt buộc:
+- Quy tắc ứng xử số **5 KHÔNG – 5 NÊN** (Thông điệp: "Công dân số văn minh bắt đầu từ một bình luận tử tế").
+- Nguyên tắc: "Nghĩ trước khi gõ – Đọc trước khi gửi" và công thức chuyển đổi **3T (Tôn trọng – Tích cực – Thiện chí)**.
+- 5 tiêu chí đánh giá: Ngôn từ, Thái độ, Mức độ ảnh hưởng, Tính xây dựng, Khả năng lan truyền.
+- Thang phân loại tham khảo (3 mức):
+  + "Nhóm 1: An toàn / Tích cực"
+  + "Nhóm 2: Cần điều chỉnh / Lưu ý ngữ cảnh"
+  + "Nhóm 3: Có dấu hiệu Toxic Comment"
+- Nếu câu nhập có tiếng lóng học đường (ví dụ: "báo quá", "gáy sớm"...) hoặc thiếu ngữ cảnh rõ ràng, phải nêu rõ giới hạn đánh giá và phân tách các khả năng (đùa riêng bạn thân vs. bình luận công khai).
+- Trả về kết quả dưới dạng JSON thuần túy theo đúng schema được yêu cầu, tiếng Việt 100%, tự nhiên, sát ngôn ngữ học sinh lớp 6–9.`;
+
+      const userQuery = `Chế độ hoạt động: ${modeDescriptions[mode]}
+Ngữ cảnh giao tiếp: ${contextText}
+Nội dung học sinh nhập: "${userText}"`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        systemInstruction: {
+          parts: [{ text: systemPrompt }]
+        },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              levelGroup: {
+                type: "STRING",
+                enum: ["group1", "group2", "group3"]
+              },
+              levelTitle: { type: "STRING" },
+              levelBadge: { type: "STRING" },
+              criteria: {
+                type: "OBJECT",
+                properties: {
+                  ngonTu: { type: "STRING" },
+                  thaiDo: { type: "STRING" },
+                  anhHuong: { type: "STRING" },
+                  xayDung: { type: "STRING" },
+                  lanTruyen: { type: "STRING" }
+                },
+                required: ["ngonTu", "thaiDo", "anhHuong", "xayDung", "lanTruyen"]
+              },
+              languageAnalysis: { type: "STRING" },
+              psychologyImpact: { type: "STRING" },
+              suggestions3T: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    label: { type: "STRING" },
+                    text: { type: "STRING" }
+                  },
+                  required: ["label", "text"]
+                }
+              },
+              selfCheckQuestion: { type: "STRING" }
+            },
+            required: [
+              "levelGroup",
+              "levelTitle",
+              "levelBadge",
+              "criteria",
+              "languageAnalysis",
+              "psychologyImpact",
+              "suggestions3T",
+              "selfCheckQuestion"
+            ]
+          }
+        }
+      };
+
+      // Retry với exponential backoff
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const result = await response.json();
+          const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!rawText) throw new Error("Empty candidate response");
+          return JSON.parse(rawText);
+        } catch (err) {
+          if (attempt === delays.length) {
+            throw err;
+          }
+          await new Promise(res => setTimeout(res, delays[attempt]));
+        }
+      }
+    }
+
+    // Bộ phân tích dự phòng cục bộ thông minh (Fallback nếu chạy offline / lỗi mạng)
+    function localFallbackAnalysis(text, mode, contextText) {
+      const lower = text.toLowerCase();
+      const toxicWords = ["dở ẹc", "tắt tiếng", "bánh bao", "giảm cân đi", "ngu", "xấu", "cút", "im đi", "đần", "vô duyên", "béo"];
+      const adjustWords = ["chán chết", "dài dòng", "báo quá", "gáy sớm", "làm tạm", "kém", "tệ", "sai bét", "xàm"];
+
+      let group = "group1";
+      if (toxicWords.some(w => lower.includes(w))) {
+        group = "group3";
+      } else if (adjustWords.some(w => lower.includes(w)) || contextText.includes("Chưa rõ ngữ cảnh")) {
+        group = "group2";
+      }
+
+      if (text.includes("chán chết")) {
+        return {
+          levelGroup: "group2",
+          levelTitle: "Nhóm 2: Cần điều chỉnh",
+          levelBadge: "Thiếu tế nhị • Dễ gây tự ái",
+          criteria: {
+            ngonTu: "Cảm tính",
+            thaiDo: "Thiếu khích lệ",
+            anhHuong: "Gây tự ái",
+            xayDung: "Chưa rõ hướng sửa",
+            lanTruyen: "Dễ gây tranh cãi"
+          },
+          languageAnalysis: "Cụm từ 'dài dòng quá' nêu đúng vấn đề về độ dài, nhưng từ 'chán chết' mang sắc thái chê bai cảm tính, phủ định công sức người làm slide. Trong ngữ cảnh " + contextText.toLowerCase() + ", cách diễn đạt cộc lốc dễ khiến người nghe hiểu rằng mình đang bị chỉ trích thay vì được góp ý.",
+          psychologyImpact: "Người nhận dễ cảm thấy buồn, tự ái và giảm tinh thần hợp tác trong nhóm học tập. Nếu nhắn trong nhóm đông người, câu nói này dễ kéo theo các bình luận hùa theo trêu chọc, làm chậm tiến độ hoàn thiện bài chung.",
+          suggestions3T: [
+            {
+              label: "Phương án 1 • Góp ý khích lệ, cụ thể",
+              text: "Nội dung nhóm mình khá đầy đủ rồi, nhưng nếu rút gọn bớt chữ và thêm ý chính thì bài thuyết trình sẽ thu hút hơn đó!"
+            },
+            {
+              label: "Phương án 2 • Đồng hành cùng chỉnh sửa",
+              text: "Mình thấy phần đầu hơi dài, tụi mình cùng tóm tắt lại cho dễ theo dõi nhé!"
+            }
+          ],
+          selfCheckQuestion: "Nếu mình là người thức khuya làm slide này, đọc câu góp ý trên mình sẽ cảm thấy thế nào?"
+        };
+      }
+
+      if (text.includes("Hát dở ẹc")) {
+        return {
+          levelGroup: "group3",
+          levelTitle: "Nhóm 3: Có dấu hiệu Toxic Comment",
+          levelBadge: "Chê bai công khai • Gây tổn thương",
+          criteria: {
+            ngonTu: "Hạ thấp, chê bai",
+            thaiDo: "Công kích cá nhân",
+            anhHuong: "Tổn thương tâm lý",
+            xayDung: "Không có",
+            lanTruyen: "Kích động đám đông"
+          },
+          languageAnalysis: "Các cụm từ 'dở ẹc', 'bày đặt', 'tắt tiếng gấp' mang tính mỉa mai, hạ thấp sự tự tin và nỗ lực chia sẻ của người đăng trên không gian công khai.",
+          psychologyImpact: "Bình luận công kích công khai trên nền tảng video ngắn dễ kích hoạt hiệu ứng đám đông hùa theo chế giễu, khiến người nhận xấu hổ, lo âu và ngại thể hiện bản thân.",
+          suggestions3T: [
+            {
+              label: "Phương án 1 • Động viên & góp ý nhẹ nhàng",
+              text: "Giai điệu bài này khá khó, bạn luyện thêm phần lấy hơi ở đoạn điệp khúc nữa là ổn áp luôn!"
+            },
+            {
+              label: "Phương án 2 • Ghi nhận sự tự tin",
+              text: "Cảm ơn bạn đã tự tin chia sẻ video nhé, chúc bạn ngày càng hát hay hơn!"
+            }
+          ],
+          selfCheckQuestion: "Lời bình luận này giúp bạn ấy hát tốt hơn hay chỉ làm bạn ấy buồn lòng?"
+        };
+      }
+
+      if (text.includes("Báo quá báo")) {
+        return {
+          levelGroup: "group2",
+          levelTitle: "Nhóm 2: Cần lưu ý ngữ cảnh",
+          levelBadge: "Tiếng lóng học đường • Dễ hiểu lầm",
+          criteria: {
+            ngonTu: "Tiếng lóng",
+            thaiDo: "Phụ thuộc ngữ cảnh",
+            anhHuong: "Dễ gây hiểu lầm",
+            xayDung: "Trung tính",
+            lanTruyen: "Dễ bị diễn giải sai"
+          },
+          languageAnalysis: "Giới hạn ngữ cảnh: Các từ lóng như 'báo quá', 'gáy sớm' thường được học sinh dùng để trêu đùa giữa nhóm bạn thân. Tuy nhiên, khi đăng ở phần bình luận công khai thiếu giọng điệu và biểu cảm, người ngoài hoặc chính người nhận có thể hiểu nhầm là lời mỉa mai, chê trách.",
+          psychologyImpact: "Nếu không phải bạn thân hoặc đang ở tình huống nhạy cảm, câu đùa này dễ tạo cảm giác bị chế giễu trước đám đông và làm người nhận mất tự tin.",
+          suggestions3T: [
+            {
+              label: "Phương án 1 • Khích lệ vui vẻ, rõ thiện chí",
+              text: "Cố lên nha, giữ vững phong độ tới cuối trận luôn bạn ơi!"
+            },
+            {
+              label: "Phương án 2 • Góp ý cẩn trọng tự nhiên",
+              text: "Khởi đầu tốt rồi đó, tụi mình cứ bình tĩnh làm chắc từng bước là ổn!"
+            }
+          ],
+          selfCheckQuestion: "Người đọc bình luận này có biết chắc mình đang đùa vui thiện chí hay không?"
+        };
+      }
+
+      if (group === "group3") {
+        return {
+          levelGroup: "group3",
+          levelTitle: "Nhóm 3: Có dấu hiệu Toxic Comment",
+          levelBadge: "Nguy cơ gây tổn thương cao",
+          criteria: {
+            ngonTu: "Thiếu tôn trọng",
+            thaiDo: "Phán xét, hạ thấp",
+            anhHuong: "Gây tổn thương",
+            xayDung: "Không có",
+            lanTruyen: "Nguy cơ lan truyền xấu"
+          },
+          languageAnalysis: "Câu bình luận chứa từ ngữ mang tính phán xét ngoại hình hoặc năng lực cá nhân. Khi thiếu ngữ cảnh thân thiết, cách diễn đạt này đi ngược lại nguyên tắc tôn trọng sự khác biệt trên không gian mạng.",
+          psychologyImpact: "Có thể gây tự ti, lo âu kéo dài cho người nhận và dễ lôi kéo người khác vào vòng xoáy trêu chọc đám đông.",
+          suggestions3T: [
+            {
+              label: "Phương án 1 • Chuyển sang lời khen tích cực",
+              text: "Khoảnh khắc này nhìn năng động và vui tươi quá, chúc bạn một ngày thật nhiều năng lượng nhé!"
+            },
+            {
+              label: "Phương án 2 • Im lặng tôn trọng hoặc khích lệ",
+              text: "Cảm ơn bạn đã chia sẻ khoảnh khắc đáng nhớ này cùng mọi người!"
+            }
+          ],
+          selfCheckQuestion: "Nếu người thân hoặc chính mình nhận được bình luận này, cảm giác sẽ ra sao?"
+        };
+      }
+
+      if (group === "group2") {
+        return {
+          levelGroup: "group2",
+          levelTitle: "Nhóm 2: Cần điều chỉnh / Lưu ý ngữ cảnh",
+          levelBadge: "Cần làm mềm ngôn từ",
+          criteria: {
+            ngonTu: "Hơi thẳng / cảm tính",
+            thaiDo: "Cần thiện chí hơn",
+            anhHuong: "Dễ gây khó chịu",
+            xayDung: "Trung bình",
+            lanTruyen: "Có thể gây hiểu lầm"
+          },
+          languageAnalysis: "Nội dung chưa đến mức xúc phạm nặng nề nhưng cách diễn đạt còn hơi vội vàng hoặc thiếu thông tin ngữ cảnh nên dễ khiến người đọc cảm thấy không thoải mái.",
+          psychologyImpact: "Trên môi trường văn bản không có nét mặt hay giọng nói, câu nói ngắn gọn thiếu sự mềm mại dễ làm giảm thiện cảm giữa hai bên.",
+          suggestions3T: [
+            {
+              label: "Phương án 1 • Diễn đạt lịch sự, xây dựng",
+              text: "Mình rất trân trọng chia sẻ của bạn; nếu bổ sung thêm một chút góc nhìn này nữa thì sẽ hoàn thiện hơn đó!"
+            },
+            {
+              label: "Phương án 2 • Trao đổi cởi mở theo 3T",
+              text: "Cảm ơn bạn đã nêu ý kiến, tụi mình cùng trao đổi thêm để tìm phương án tốt nhất nhé!"
+            }
+          ],
+          selfCheckQuestion: "Mình đã áp dụng đủ 3 chữ T (Tôn trọng – Tích cực – Thiện chí) cho câu nói này chưa?"
+        };
+      }
+
+      return {
+        levelGroup: "group1",
+        levelTitle: "Nhóm 1: An toàn / Tích cực",
+        levelBadge: "Giao tiếp văn minh • Chuẩn 3T",
+        criteria: {
+          ngonTu: "Lịch sự, rõ ràng",
+          thaiDo: "Tôn trọng, thiện chí",
+          anhHuong: "Tích cực",
+          xayDung: "Tốt",
+          lanTruyen: "Lan tỏa điều đẹp"
+        },
+        languageAnalysis: "Bình luận sử dụng ngôn từ chừng mực, tôn trọng người đọc và phù hợp với ngữ cảnh " + contextText.toLowerCase() + ". Không phát hiện dấu hiệu công kích hay mỉa mai.",
+        psychologyImpact: "Mang lại cảm giác được tôn trọng, khích lệ tinh thần người nhận và góp phần giữ bầu không khí trao đổi lành mạnh.",
+        suggestions3T: [
+          {
+            label: "Phương án 1 • Giữ nguyên hoặc thêm lời chúc",
+            text: text
+          },
+          {
+            label: "Phương án 2 • Gợi ý lan tỏa thêm năng lượng tích cực",
+            text: `${text} Chúc bạn luôn giữ tinh thần tích cực nhé!`
+          }
+        ],
+        selfCheckQuestion: "Mình đã đọc lại lần cuối để chắc chắn câu chữ rõ ràng và không chứa thông tin riêng tư chưa?"
+      };
+    }
+
+    // ==================== XỬ LÝ PHÂN TÍCH & HIỂN THỊ KẾT QUẢ ====================
+    async function runAnalysis() {
+      const inputEl = document.getElementById("comment-input");
+      const rawText = inputEl.value.trim();
+      const contextText = document.getElementById("context-select").value;
+      const sosBanner = document.getElementById("sos-banner");
+
+      if (!rawText) {
+        showToast("Vui lòng nhập nội dung bình luận hoặc tình huống trước nhé!", "amber");
+        inputEl.focus();
+        return;
+      }
+
+      // Kiểm tra chốt chặn an toàn
+      const guard = checkSafetyGuardrails(rawText);
+      if (guard.blocked) {
+        sosBanner.classList.remove("hidden");
+        document.getElementById("sos-reason").textContent = guard.message;
+        document.getElementById("result-content").classList.add("hidden");
+        document.getElementById("result-placeholder").classList.remove("hidden");
+        return;
+      } else {
+        sosBanner.classList.add("hidden");
+      }
+
+      // Hiển thị trạng thái Loading
+      const analyzeBtn = document.getElementById("analyze-btn");
+      analyzeBtn.disabled = true;
+      analyzeBtn.classList.add("opacity-70", "cursor-not-allowed");
+      document.getElementById("result-placeholder").classList.add("hidden");
+      document.getElementById("result-content").classList.add("hidden");
+      document.getElementById("result-loading").classList.remove("hidden");
+
+      let data;
+      try {
+        data = await callGeminiMentor(rawText, currentMode, contextText);
+      } catch (err) {
+        data = localFallbackAnalysis(rawText, currentMode, contextText);
+      } finally {
+        analyzeBtn.disabled = false;
+        analyzeBtn.classList.remove("opacity-70", "cursor-not-allowed");
+        document.getElementById("result-loading").classList.add("hidden");
+      }
+
+      renderResult(data);
+    }
+
+    function renderResult(data) {
+      const resultContent = document.getElementById("result-content");
+      const levelCard = document.getElementById("level-card");
+      const levelTitle = document.getElementById("level-title");
+      const levelTag = document.getElementById("level-tag");
+
+      // Thiết lập màu sắc theo nhóm mức độ
+      levelCard.className = "p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2";
+      levelTag.className = "self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold";
+
+      if (data.levelGroup === "group1") {
+        levelCard.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-950");
+        levelTag.classList.add("bg-emerald-600", "text-white");
+      } else if (data.levelGroup === "group3") {
+        levelCard.classList.add("bg-rose-50", "border-rose-300", "text-rose-950");
+        levelTag.classList.add("bg-rose-600", "text-white");
+      } else {
+        levelCard.classList.add("bg-amber-50", "border-amber-300", "text-amber-950");
+        levelTag.classList.add("bg-amber-500", "text-white");
+      }
+
+      levelTitle.textContent = data.levelTitle || "Nhóm 2: Cần điều chỉnh";
+      levelTag.textContent = data.levelBadge || "Tham khảo giáo dục";
+
+      // Render 5 tiêu chí
+      const criteriaMap = [
+        { key: "ngonTu", label: "Ngôn từ" },
+        { key: "thaiDo", label: "Thái độ" },
+        { key: "anhHuong", label: "Ảnh hưởng" },
+        { key: "xayDung", label: "Tính xây dựng" },
+        { key: "lanTruyen", label: "Lan truyền" }
+      ];
+      const criteriaGrid = document.getElementById("criteria-grid");
+      criteriaGrid.innerHTML = criteriaMap.map(item => `
+        <div class="bg-white rounded-lg p-2 border border-slate-200/80">
+          <div class="text-[10px] font-semibold text-slate-400 uppercase">${item.label}</div>
+          <div class="text-xs font-bold text-slate-800 mt-0.5">${escapeHtml(data.criteria?.[item.key] || "Đạt")}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("analysis-language").textContent = data.languageAnalysis || "";
+      document.getElementById("analysis-psychology").textContent = data.psychologyImpact || "";
+      document.getElementById("self-check-question").textContent = data.selfCheckQuestion || "";
+
+      // Render gợi ý 3T
+      const suggestionsList = document.getElementById("suggestions-list");
+      const suggestions = Array.isArray(data.suggestions3T) ? data.suggestions3T : [];
+      suggestionsList.innerHTML = suggestions.map((s, idx) => `
+        <div class="bg-white rounded-xl p-3.5 border border-emerald-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-[11px] font-bold text-emerald-700">${escapeHtml(s.label || `Phương án ${idx + 1}`)}</div>
+            <p class="text-sm font-medium text-slate-800 leading-relaxed">“${escapeHtml(s.text)}”</p>
+          </div>
+          <button
+            type="button"
+            onclick="copyText(${JSON.stringify(s.text)})"
+            class="self-start sm:self-center shrink-0 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+            </svg>
+            <span>Sao chép</span>
+          </button>
+        </div>
+      `).join("");
+
+      resultContent.classList.remove("hidden");
+    }
+
+    // ==================== NGÂN HÀNG BÌNH LUẬN TÍCH CỰC ====================
+    function setBankFilter(cat) {
+      bankFilter = cat;
+      document.querySelectorAll(".bank-filter-btn").forEach(btn => {
+        if (btn.getAttribute("data-cat") === cat) {
+          btn.classList.remove("bg-slate-100", "text-slate-700", "hover:bg-slate-200");
+          btn.classList.add("bg-brand-600", "text-white");
+        } else {
+          btn.classList.add("bg-slate-100", "text-slate-700", "hover:bg-slate-200");
+          btn.classList.remove("bg-brand-600", "text-white");
+        }
+      });
+      renderBank();
+    }
+
+    function renderBank() {
+      const query = (document.getElementById("bank-search").value || "").toLowerCase().trim();
+      const grid = document.getElementById("bank-grid");
+
+      const filtered = bankItems.filter(item => {
+        const matchCat = bankFilter === "Tất cả" || item.category === bankFilter;
+        const matchText =
+          !query ||
+          item.category.toLowerCase().includes(query) ||
+          (item.negative && item.negative.toLowerCase().includes(query)) ||
+          item.positive.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-10 text-sm text-slate-500">
+            Không tìm thấy mẫu bình luận phù hợp. Bạn có thể bấm <strong>“Đóng góp mẫu câu mới”</strong> ở góc trên để thêm mẫu câu của riêng mình nhé!
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50/50 hover:bg-white hover:border-brand-300 transition flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-800 text-[11px] font-bold">
+                ${escapeHtml(item.category)}
+              </span>
+              ${item.isUserAdded ? '<span class="text-[10px] font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">Học sinh đóng góp</span>' : ''}
+            </div>
+            ${item.negative ? `
+              <div class="text-xs text-rose-700 bg-rose-50/90 border border-rose-100 rounded-xl px-3 py-2">
+                <span class="font-bold">Dễ gây tổn thương:</span> “${escapeHtml(item.negative)}”
+              </div>
+            ` : ''}
+            <div class="text-xs sm:text-sm text-emerald-950 bg-emerald-50/90 border border-emerald-200/80 rounded-xl px-3 py-2.5">
+              <span class="font-bold text-emerald-800 block text-[11px] uppercase mb-0.5">Cách nói tích cực theo 3T:</span>
+              “${escapeHtml(item.positive)}”
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button
+              type="button"
+              onclick="copyText(${JSON.stringify(item.positive)})"
+              class="px-3 py-1.5 rounded-lg bg-white hover:bg-brand-600 text-brand-700 hover:text-white border border-brand-200 hover:border-brand-600 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+              </svg>
+              <span>Sao chép mẫu câu</span>
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleAddModal() {
+      const panel = document.getElementById("add-sample-panel");
+      panel.classList.toggle("hidden");
+    }
+
+    function addNewBankItem() {
+      const cat = document.getElementById("new-category").value;
+      const neg = document.getElementById("new-negative").value.trim();
+      const pos = document.getElementById("new-positive").value.trim();
+
+      if (!pos) {
+        showToast("Vui lòng nhập mẫu bình luận tích cực theo 3T nhé!", "amber");
+        return;
+      }
+
+      const guard = checkSafetyGuardrails(`${neg} ${pos}`);
+      if (guard.blocked) {
+        showToast("Nội dung chứa thông tin cá nhân hoặc từ khóa không an toàn, vui lòng ẩn danh trước khi lưu!", "rose");
+        return;
+      }
+
+      const newItem = {
+        id: Date.now(),
+        category: cat,
+        negative: neg,
+        positive: pos,
+        isUserAdded: true
+      };
+
+      bankItems.unshift(newItem);
+      try {
+        localStorage.setItem("ai_mentor_positive_bank_v1", JSON.stringify(bankItems));
+      } catch (e) {}
+
+      document.getElementById("new-negative").value = "";
+      document.getElementById("new-positive").value = "";
+      toggleAddModal();
+      setBankFilter(cat);
+      showToast("Đã lưu mẫu bình luận tích cực mới vào ngân hàng!", "emerald");
+    }
+
+    // ==================== TIỆN ÍCH SAO CHÉP & THÔNG BÁO ====================
+    function copyText(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Đã sao chép bình luận tích cực!", "emerald");
+      } catch (err) {
+        showToast("Không thể sao chép tự động, bạn hãy bôi đen để chép nhé!", "amber");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(message, color = "emerald") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colorStyles = {
+        emerald: "bg-emerald-700 text-white",
+        amber: "bg-amber-600 text-white",
+        rose: "bg-rose-700 text-white"
+      };
+      toast.className = `${colorStyles[color] || colorStyles.emerald} px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-semibold pointer-events-auto transition-opacity duration-300`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    window.onload = function () {
+      initBank();
+    };
+  </script>
+</body>
+</html>
